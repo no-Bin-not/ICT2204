@@ -33,3 +33,218 @@ mysql> SHOW TABLES;
 +------------------------+
 1 row in set (0.01 sec)
 
+mysql> DESC STUDENT;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| STUDENT_ID   | int          | YES  |     | NULL    |       |
+| STUDENT_NAME | varchar(30)  | YES  |     | NULL    |       |
+| SESSION      | varchar(10)  | YES  |     | NULL    |       |
+| CGPA         | float(5,2)   | YES  |     | NULL    |       |
+| GENDER       | varchar(7)   | YES  |     | NULL    |       |
+| MOBILEPHONE  | varchar(15)  | YES  |     | NULL    |       |
+| EMAIL        | varchar(100) | YES  |     | NULL    |       |
+| DOB          | date         | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+8 rows in set (0.08 sec)
+
+mysql> CREATE TABLE BOYS(BOY_ID INT NOT NULL,BOY_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> SHOW TABLES;
++------------------------+
+| Tables_in_iit14thbatch |
++------------------------+
+| boys                   |
+| student                |
++------------------------+
+2 rows in set (0.01 sec)
+
+mysql> DESC BOYS;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| BOY_ID   | int         | NO   |     | NULL    |       |
+| BOY_NAME | varchar(20) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO BOYS(BOY_ID,BOY_NAME)VALUES(1,'NOBIN');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT*FROM BOYS
+    -> ;
++--------+----------+
+| BOY_ID | BOY_NAME |
++--------+----------+
+|      1 | NOBIN    |
++--------+----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE BOYS;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SELECT *FROM BOYS;
+ERROR 1146 (42S02): Table 'iit14thbatch.boys' doesn't exist
+mysql>  CREATE TABLE BOYS(BOY_ID INT NOT UNIQUE,BOY_NAME VARCHAR(20));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UNIQUE,BOY_NAME VARCHAR(20))' at line 1
+mysql>  CREATE TABLE BOYS(BOY_ID INT UNIQUE,BOY_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO BOYS(BOY_ID,BOY_NAME)VALUES(1,'NOBIN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT*FROM BOYS
+    -> ;
++--------+----------+
+| BOY_ID | BOY_NAME |
++--------+----------+
+|      1 | NOBIN    |
++--------+----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE BOYS;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE BOYS(BOY_ID INT,BOY_NAME VARCHAR(20),UNIQUE(BOY_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO BOYS(BOY_ID,BOY_NAME)VALUES(1,'NOBIN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT *FROM BOYS;
++--------+----------+
+| BOY_ID | BOY_NAME |
++--------+----------+
+|      1 | NOBIN    |
++--------+----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE BOYS;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE BOYS(BOY_ID INT,BOY_NAME VARCHAR(20),CONSTRAINT uc_boy_id UNIQUE(BOY_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SELECT *FROM BOYS;
+Empty set (0.00 sec)
+
+mysql> INSERT INTO BOYS(BOY_ID,BOY_NAME)VALUES(10,'NOBIN');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT *FROM BOYS;
++--------+----------+
+| BOY_ID | BOY_NAME |
++--------+----------+
+|     10 | NOBIN    |
++--------+----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE BOYS;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE TASK1(TEST_ID INT,TEST_NAME VARCHAR(20),NOT NULL(TEST_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'NOT NULL(TEST_ID))' at line 1
+mysql> CREATE TABLE TASK1(TEST_ID INT,TEST_NAME VARCHAR(20),UNIQUE(TEST_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID,TEST_NAME)VALUES(1,'A');
+ERROR 1146 (42S02): Table 'iit14thbatch.test1' doesn't exist
+mysql> INSERT INTO TASK1(TEST_ID,TEST_NAME)VALUES(1,'A');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM TASK1;
++---------+-----------+
+| TEST_ID | TEST_NAME |
++---------+-----------+
+|       1 | A         |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE TASK2(TEST_ID INT,TEST_NAME VARCHAR(20),CONSTRAINT uc_test_id UNIQUE(TEST_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO TASK2(TEST_ID,TEST_NAME)VALUES(2,'B');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM TASK2;
++---------+-----------+
+| TEST_ID | TEST_NAME |
++---------+-----------+
+|       2 | B         |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> DROP TABLE TASK1;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DROP TABLE TASK2;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>  CREATE TABLE TASK1(TEST_ID INT PRIMARY KEY,TEST_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TASK1(TEST_ID,TEST_NAME)VALUES(1,'A');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM TASK1;
++---------+-----------+
+| TEST_ID | TEST_NAME |
++---------+-----------+
+|       1 | A         |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE TASK2(TEST_ID INT,TEST_NAME VARCHAR(20),PRIMARY KEY(TEST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TASK2(TEST_ID,TEST_NAME)VALUES(2,'B');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM TASK2;
++---------+-----------+
+| TEST_ID | TEST_NAME |
++---------+-----------+
+|       2 | B         |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE TASK3(TEST_ID INT,TEST_NAME VARCHAR(20),CONSTRAINT PK_test_id PRIMARY KEY(TEST_ID));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TASK3(TEST_ID,TEST_NAME)VALUES(3,'C');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM TASK3;
++---------+-----------+
+| TEST_ID | TEST_NAME |
++---------+-----------+
+|       3 | C         |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SHOW TABLES;
++------------------------+
+| Tables_in_iit14thbatch |
++------------------------+
+| student                |
+| task1                  |
+| task2                  |
+| task3                  |
++------------------------+
+4 rows in set (0.00 sec)
+
+mysql> DESC TASK1;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| TEST_ID   | int         | NO   | PRI | NULL    |       |
+| TEST_NAME | varchar(20) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO TASK1(TEST_ID,TEST_NAME)VALUES(1,'D');
+ERROR 1062 (23000): Duplicate entry '1' for key 'task1.PRIMARY'
+mysql> GIT INIT
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GIT INIT' at line 1
