@@ -1,0 +1,186 @@
+mysql> USE IIT14THBATCH;
+Database changed
+mysql> tee C:\ICT-2204\Day-3.txt
+Logging to file 'C:\ICT-2204\Day-3.txt'
+mysql> show tables;
++------------------------+
+| Tables_in_iit14thbatch |
++------------------------+
+| student                |
+| task1                  |
+| task2                  |
+| task3                  |
++------------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from task1;
++---------+-----------+
+| TEST_ID | TEST_NAME |
++---------+-----------+
+|       1 | A         |
++---------+-----------+
+1 row in set (0.01 sec)
+
+mysql> CREATE TABLES CUST{
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLES CUST{' at line 1
+mysql> CREATE TABLE CHECK(TEST_ID INT, TEST_NAME VARCHAR(20), TEST_CODE VARCHAR(5), PRIMARY KEY(TEST_ID, TEST_CODE));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CHECK(TEST_ID INT, TEST_NAME VARCHAR(20), TEST_CODE VARCHAR(5), PRIMARY KEY(TEST' at line 1
+mysql> CREATE TABLE TEST(TEST_ID INT, TEST_NAME VARCHAR(20), TEST_CODE VARCHAR(5), PRIMARY KEY(TEST_ID, TEST_CODE));
+Query OK, 0 rows affected (5.02 sec)
+
+mysql> DESC TEST;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| TEST_ID   | int         | NO   | PRI | NULL    |       |
+| TEST_NAME | varchar(20) | YES  |     | NULL    |       |
+| TEST_CODE | varchar(5)  | NO   | PRI | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+3 rows in set (0.03 sec)
+
+mysql> DESC TASK1;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| TEST_ID   | int         | NO   | PRI | NULL    |       |
+| TEST_NAME | varchar(20) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE USER_TYPE(USER_TYPE_ID INT PRIMARY KEY, USER_TYPE VARCHAR(20));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE) VALUES (1, 'ABC');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE) VALUES (2, 'DEF');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE) VALUES (3, 'GHI');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO USER_TYPE(USER_TYPE_ID, USER_TYPE) VALUES (4, 'JKL');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE USER(U_ID INT PRIMARY KEY, U_NAME VARCHAR(20), DOB DATE, USER_TYPE_ID INT, FOREIGN KEY(USER_TYPE_ID) REFERENCES USER_TYPE(USER_TYPE_ID));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> INSERT INTO USER(U_ID, U_NAME, DOB, USER_TYPE_ID) VALUES(101, 'QWE', '2020-01-01',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO USER(U_ID, U_NAME, DOB, USER_TYPE_ID) VALUES(102, 'RTY', '2005-01-01',5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14thbatch`.`user`, CONSTRAINT `user_ibfk_1` FOREIGN KEY (`USER_TYPE_ID`) REFERENCES `user_type` (`USER_TYPE_ID`))
+mysql> SELECT * FROM USER;
++------+--------+------------+--------------+
+| U_ID | U_NAME | DOB        | USER_TYPE_ID |
++------+--------+------------+--------------+
+|  101 | QWE    | 2020-01-01 |            1 |
++------+--------+------------+--------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO USER(U_ID, U_NAME, DOB, USER_TYPE_ID) VALUES(102, 'NOBIN', '2005-06-21',1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM USER;
++------+--------+------------+--------------+
+| U_ID | U_NAME | DOB        | USER_TYPE_ID |
++------+--------+------------+--------------+
+|  101 | QWE    | 2020-01-01 |            1 |
+|  102 | NOBIN  | 2005-06-21 |            1 |
++------+--------+------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE MY_SHOP(LIST_ID INT PRIMARY KEY, CUSTOMER_TYPE VARCHAR(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO MY_SHOP(LIST_ID, CUSTOMER_TYPE) VALUES (1, 'REGULAR');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO MY_SHOP(LIST_ID, CUSTOMER_TYPE) VALUES (2, 'IRREGULAR');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM MY_SHOP;
++---------+---------------+
+| LIST_ID | CUSTOMER_TYPE |
++---------+---------------+
+|       1 | REGULAR       |
+|       2 | IRREGULAR     |
++---------+---------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE CUSTOMER(C_ID INT PRIMARY KEY, C_NAME VARCHAR(20), ADDRESS VARCHAR(30), LIST_ID INT, FOREIGN KEY(LIST_ID) REFERENCES MY_SHOP(LIST_ID));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO CUSTOMER(C_ID, C_NAME, ADDRESS, LIST_ID) VALUES(1957, 'TUHIN', 'DHAKA',1), VALUES(1958,'NOBIN','THAKURGAON',1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VALUES(1958,'NOBIN','THAKURGAON',1)' at line 1
+mysql> INSERT INTO CUSTOMER(C_ID, C_NAME, ADDRESS, LIST_ID) VALUES(1957, 'TUHIN', 'DHAKA',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> CREATE TABLE CUSTOMER_2(C_ID INT PRIMARY KEY, C_NAME VARCHAR(20), ADDRESS VARCHAR(30), LIST_ID INT, CONSTRAINT fk_l_id FOREIGN KEY(LIST_ID) REFERENCES MY_SHOP(LIST_ID));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO CUSTOMER_2(C_ID, C_NAME, ADDRESS, LIST_ID) VALUES(1958, 'NOBIN', 'THAKURGAON',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO CUSTOMER_2(C_ID, C_NAME, ADDRESS, LIST_ID) VALUES(1959, 'TAMIM', 'DHAKA',3);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`iit14thbatch`.`customer_2`, CONSTRAINT `fk_l_id` FOREIGN KEY (`LIST_ID`) REFERENCES `my_shop` (`LIST_ID`))
+mysql> SELECT *FROM CUSTOMER;
++------+--------+---------+---------+
+| C_ID | C_NAME | ADDRESS | LIST_ID |
++------+--------+---------+---------+
+| 1957 | TUHIN  | DHAKA   |       1 |
++------+--------+---------+---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM CUSTOMER_2;
++------+--------+------------+---------+
+| C_ID | C_NAME | ADDRESS    | LIST_ID |
++------+--------+------------+---------+
+| 1958 | NOBIN  | THAKURGAON |       1 |
++------+--------+------------+---------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE TEST1(TEST_ID INT, TEST_NAME VARCHAR(20),AGE SMALLINT, CHECK (AGE>=18));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO TEST1(TEST_ID, TEST_NAME, AGE) VALUES(101, 'TAMIM',12);
+ERROR 3819 (HY000): Check constraint 'test1_chk_1' is violated.
+mysql> INSERT INTO TEST1(TEST_ID, TEST_NAME, AGE) VALUES(101, 'TAMIM',21);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM TEST1;
++---------+-----------+------+
+| TEST_ID | TEST_NAME | AGE  |
++---------+-----------+------+
+|     101 | TAMIM     |   21 |
++---------+-----------+------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE FAMILY(F_ID INT, F_NAME VARCHAR(20) DEFAULT 'ROY',MEMBER SMALLINT, CHECK (MEMBER>=6), TODAY_DATE DATETIME DEFAULT CURRENT_TIMESTAMP);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO FAMILY(F_ID, MEMBER )VALUES(1,12);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from family;
++------+--------+--------+---------------------+
+| F_ID | F_NAME | MEMBER | TODAY_DATE          |
++------+--------+--------+---------------------+
+|    1 | ROY    |     12 | 2025-10-12 12:13:57 |
++------+--------+--------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO FAMILY(F_ID, MEMBER )VALUES(1,5);
+ERROR 3819 (HY000): Check constraint 'family_chk_1' is violated.
+mysql> INSERT INTO FAMILY(F_ID, MEMBER )VALUES(1,7);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from family;
++------+--------+--------+---------------------+
+| F_ID | F_NAME | MEMBER | TODAY_DATE          |
++------+--------+--------+---------------------+
+|    1 | ROY    |     12 | 2025-10-12 12:13:57 |
+|    1 | ROY    |      7 | 2025-10-12 12:15:20 |
++------+--------+--------+---------------------+
+2 rows in set (0.00 sec)
